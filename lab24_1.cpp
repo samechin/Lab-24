@@ -63,4 +63,23 @@ void List::append(int d){
 	size++;
 }
 
-//Write List::remove() here
+void List::remove(int idx){
+    if(root == NULL) return;
+    Node *temp = root;
+    if(idx == 0){
+        root = root->next;
+        delete temp;
+        size--;
+        return;
+    }
+    Node *current = root;
+    for(int i = 0; current != NULL && i < idx - 1; i++){
+        current = current->next;
+    }
+    if(current == NULL || current->next == NULL) return;
+    temp = current->next;
+    current->next = temp->next;
+    delete temp;
+    size--;
+}
+
